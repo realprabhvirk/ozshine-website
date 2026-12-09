@@ -19,9 +19,33 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ozshinecarwash.com.au/car-detailing</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ozshinecarwash.com.au/contact</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ozshinecarwash.com.au/locations/browns-plains</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ozshinecarwash.com.au/locations/karalee</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ozshinecarwash.com.au/locations/beenleigh</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
