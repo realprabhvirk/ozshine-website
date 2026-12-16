@@ -490,40 +490,102 @@ p {
 }
 
 .xmas-hint {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.6rem;
   max-width: 100%;
-  margin-bottom: 1.1rem;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid #f5c84c;
+  margin-bottom: 1.4rem;
+  padding: 0.75rem 1.3rem 0.75rem 1rem;
+  border: 2px solid #f5c84c;
   border-radius: 999px;
-  background: var(--red);
+  background: linear-gradient(135deg, #e3262c 0%, var(--red) 55%, var(--red-deep) 100%);
   color: #fff;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 1.08rem;
+  font-weight: 700;
   line-height: 1.3;
-  box-shadow: 0 8px 20px rgba(198, 27, 31, 0.35);
+  box-shadow: 0 10px 26px rgba(198, 27, 31, 0.45), 0 0 0 4px rgba(245, 200, 76, 0.18);
+  animation: xmas-bounce 2.4s ease-in-out infinite;
+}
+
+.xmas-hint__tree {
+  display: inline-block;
+  font-size: 1.6em;
+  line-height: 1;
+  animation: xmas-wiggle 2.4s ease-in-out infinite;
 }
 
 .xmas-hint strong {
   color: #f5c84c;
   font-weight: 800;
+  white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-  .xmas-hint {
-    align-items: flex-start;
-    border-radius: 14px;
-    padding: 0.45rem 0.8rem;
-    font-size: 0.8rem;
-  }
+.xmas-hint::before,
+.xmas-hint::after {
+  content: "\2726";
+  position: absolute;
+  color: #f5c84c;
+  pointer-events: none;
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+
+.xmas-hint::before {
+  top: -0.7rem;
+  right: 1.4rem;
+  font-size: 1rem;
+}
+
+.xmas-hint::after {
+  bottom: -0.55rem;
+  left: 2.6rem;
+  font-size: 0.75rem;
+  animation-delay: 0.8s;
 }
 
 .xmas-hint:hover,
 .xmas-hint:focus-visible {
-  background: var(--red-deep);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+  animation-play-state: paused;
+}
+
+@keyframes xmas-bounce {
+  0%, 55%, 100% { transform: translateY(0); }
+  15% { transform: translateY(-9px); }
+  27% { transform: translateY(0); }
+  37% { transform: translateY(-4px); }
+  45% { transform: translateY(0); }
+}
+
+@keyframes xmas-wiggle {
+  0%, 55%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-12deg); }
+  30% { transform: rotate(10deg); }
+  42% { transform: rotate(-4deg); }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 640px) {
+  .xmas-hint {
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    padding: 0.7rem 1rem 0.7rem 0.8rem;
+    border-radius: 18px;
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-hint,
+  .xmas-hint__tree,
+  .xmas-hint::before,
+  .xmas-hint::after {
+    animation: none;
+  }
 }
 
 .hero-lead {
