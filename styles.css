@@ -489,71 +489,261 @@ p {
   color: rgba(246, 244, 241, 0.82);
 }
 
-.xmas-hint {
+.xmas-deco {
   position: relative;
+  display: block;
+  max-width: 36rem;
+  margin-bottom: 1.6rem;
+  padding: 1.6rem 0.5rem 0.4rem;
+  animation: xmas-bounce 2.6s ease-in-out infinite;
+}
+
+.xmas-deco:hover,
+.xmas-deco:focus-within {
+  animation-play-state: paused;
+}
+
+/* String of lights across the top */
+.xmas-lights {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  height: 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #1f6b40;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  pointer-events: none;
+}
+
+.xmas-lights i {
+  position: relative;
+  width: 0.55rem;
+  height: 0.8rem;
+  margin-top: 0.15rem;
+  border-radius: 50% 50% 45% 45%;
+  background: currentColor;
+  color: #ff3b3b;
+  box-shadow: 0 0 10px 2px currentColor;
+  animation: xmas-blink 1.2s ease-in-out infinite;
+}
+
+.xmas-lights i::before {
+  content: "";
+  position: absolute;
+  top: -0.2rem;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.25rem;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #2b2b2b;
+}
+
+.xmas-lights i:nth-child(4n + 2) { color: #ffd23f; animation-delay: 0.3s; }
+.xmas-lights i:nth-child(4n + 3) { color: #2ee86b; animation-delay: 0.6s; }
+.xmas-lights i:nth-child(4n + 4) { color: #4fb6ff; animation-delay: 0.9s; }
+.xmas-lights i:nth-child(1),
+.xmas-lights i:nth-child(11) { margin-top: 0.15rem; }
+.xmas-lights i:nth-child(2),
+.xmas-lights i:nth-child(10) { margin-top: 0.4rem; }
+.xmas-lights i:nth-child(3),
+.xmas-lights i:nth-child(9) { margin-top: 0.6rem; }
+.xmas-lights i:nth-child(4),
+.xmas-lights i:nth-child(8) { margin-top: 0.75rem; }
+.xmas-lights i:nth-child(5),
+.xmas-lights i:nth-child(7) { margin-top: 0.85rem; }
+.xmas-lights i:nth-child(6) { margin-top: 0.9rem; }
+
+/* Hanging baubles at each end */
+.xmas-bauble {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 1.1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0 8%, #ff5a5f 18%, #c61b1f 60%, #7d0b0f 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% -1.1rem;
+  animation: xmas-swing 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.xmas-bauble::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1px;
+  height: 1.1rem;
+  background: rgba(255, 215, 94, 0.8);
+}
+
+.xmas-bauble::after {
+  content: "";
+  position: absolute;
+  top: -0.18rem;
+  left: 50%;
+  width: 0.4rem;
+  height: 0.22rem;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: #d9a521;
+}
+
+.xmas-bauble--l {
+  left: 0.1rem;
+}
+
+.xmas-bauble--r {
+  right: 0.1rem;
+  background: radial-gradient(circle at 32% 30%, #fff 0 8%, #ffe27a 18%, #e0a90f 60%, #8a5d00 100%);
+  animation-delay: -1.5s;
+}
+
+/* Alert panel: colour cycle + shimmer */
+.xmas-alert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 1.3rem 1.2rem;
+  border: 2px solid #ffd75e;
+  border-radius: 18px;
+  background-color: var(--red);
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.22) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 2.5px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.2) 100%);
+  background-size: 38px 38px, 30px 30px, auto;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  animation: xmas-cycle 6s ease-in-out infinite;
+}
+
+.xmas-alert__shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.xmas-alert__shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-20deg);
+  animation: xmas-shimmer 3.2s ease-in-out infinite;
+}
+
+.xmas-alert__icon,
+.xmas-alert__gift {
+  position: relative;
+  flex: none;
+  font-size: 2.6rem;
+  line-height: 1;
+  text-shadow: none;
+  animation: xmas-wiggle 2.6s ease-in-out infinite;
+}
+
+.xmas-alert__gift {
+  align-self: center;
+  margin-left: auto;
+  font-size: 2.2rem;
+  animation-delay: 1.3s;
+}
+
+.xmas-alert__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.xmas-alert__tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.xmas-alert__title {
+  margin-top: 0.15rem;
+  color: #ffe27a;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.xmas-alert__sub {
+  margin-top: 0.2rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.xmas-alert__cta {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  max-width: 100%;
-  margin-bottom: 1.4rem;
-  padding: 0.75rem 1.3rem 0.75rem 1rem;
-  border: 2px solid #f5c84c;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding: 0.55rem 1.1rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #e3262c 0%, var(--red) 55%, var(--red-deep) 100%);
-  color: #fff;
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.3;
-  box-shadow: 0 10px 26px rgba(198, 27, 31, 0.45), 0 0 0 4px rgba(245, 200, 76, 0.18);
-  animation: xmas-bounce 2.4s ease-in-out infinite;
-}
-
-.xmas-hint__tree {
-  display: inline-block;
-  font-size: 1.6em;
-  line-height: 1;
-  animation: xmas-wiggle 2.4s ease-in-out infinite;
-}
-
-.xmas-hint strong {
-  color: #f5c84c;
+  background: #fff;
+  color: var(--red-deep);
+  font-size: 0.98rem;
   font-weight: 800;
-  white-space: nowrap;
+  text-shadow: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition), background-color var(--transition);
 }
 
-.xmas-hint::before,
-.xmas-hint::after {
-  content: "\2726";
-  position: absolute;
-  color: #f5c84c;
-  pointer-events: none;
-  animation: xmas-twinkle 1.6s ease-in-out infinite;
+.xmas-alert:hover .xmas-alert__cta,
+.xmas-alert:focus-visible .xmas-alert__cta {
+  background: #ffe27a;
+  transform: translateX(3px);
 }
 
-.xmas-hint::before {
-  top: -0.7rem;
-  right: 1.4rem;
-  font-size: 1rem;
+.xmas-alert:focus-visible {
+  outline: 3px solid #ffd75e;
+  outline-offset: 3px;
 }
 
-.xmas-hint::after {
-  bottom: -0.55rem;
-  left: 2.6rem;
-  font-size: 0.75rem;
-  animation-delay: 0.8s;
+@keyframes xmas-cycle {
+  0%, 100% {
+    background-color: #c61b1f;
+    box-shadow: 0 10px 28px rgba(198, 27, 31, 0.55), 0 0 0 4px rgba(255, 215, 94, 0.2);
+  }
+  33% {
+    background-color: #127a43;
+    box-shadow: 0 10px 28px rgba(18, 122, 67, 0.55), 0 0 0 4px rgba(46, 232, 107, 0.22);
+  }
+  66% {
+    background-color: #a86a00;
+    box-shadow: 0 10px 28px rgba(230, 170, 30, 0.6), 0 0 0 4px rgba(255, 215, 94, 0.35);
+  }
 }
 
-.xmas-hint:hover,
-.xmas-hint:focus-visible {
-  background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
-  animation-play-state: paused;
+@keyframes xmas-shimmer {
+  0%, 40% { left: -60%; }
+  100% { left: 130%; }
 }
 
 @keyframes xmas-bounce {
   0%, 55%, 100% { transform: translateY(0); }
-  15% { transform: translateY(-9px); }
+  15% { transform: translateY(-8px); }
   27% { transform: translateY(0); }
-  37% { transform: translateY(-4px); }
+  37% { transform: translateY(-3px); }
   45% { transform: translateY(0); }
 }
 
@@ -569,22 +759,76 @@ p {
   50% { opacity: 1; transform: scale(1.15); }
 }
 
+@keyframes xmas-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; box-shadow: none; }
+}
+
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(8deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@media (min-width: 641px) {
+  .xmas-alert__title {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 640px) {
-  .xmas-hint {
-    gap: 0.5rem;
-    margin-top: 0.4rem;
-    padding: 0.7rem 1rem 0.7rem 0.8rem;
-    border-radius: 18px;
-    font-size: 0.98rem;
+  .xmas-deco {
+    padding: 1.6rem 0.3rem 0.4rem;
+  }
+
+  .xmas-alert {
+    gap: 0.75rem;
+    padding: 1rem 1rem 1.05rem;
+  }
+
+  .xmas-alert__icon {
+    font-size: 2.1rem;
+  }
+
+  .xmas-alert__gift {
+    display: none;
+  }
+
+  .xmas-alert__tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  .xmas-alert__title {
+    font-size: 1.45rem;
+  }
+
+  .xmas-alert__sub {
+    font-size: 0.92rem;
+  }
+
+  .xmas-lights i:nth-child(n + 10) {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xmas-hint,
-  .xmas-hint__tree,
-  .xmas-hint::before,
-  .xmas-hint::after {
+  .xmas-deco,
+  .xmas-alert,
+  .xmas-alert__shine::before,
+  .xmas-alert__icon,
+  .xmas-alert__gift,
+  .xmas-lights i,
+  .xmas-bauble {
     animation: none;
+  }
+
+  .xmas-alert {
+    background-color: var(--red);
+    box-shadow: 0 10px 28px rgba(198, 27, 31, 0.5), 0 0 0 4px rgba(255, 215, 94, 0.25);
+  }
+
+  .xmas-alert__shine {
+    display: none;
   }
 }
 
