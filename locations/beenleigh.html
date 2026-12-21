@@ -97,7 +97,7 @@
       padding: 6px 12px; border-radius: 999px;
     }
     .badge svg { width: 14px; height: 14px; }
-    .hero h1 { margin-top: 12px; font-size: clamp(2.35rem, 11vw, 4.2rem); line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; }
+    .hero h1 { margin-top: 10px; font-size: clamp(2rem, 8.6vw, 3.6rem); line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; }
     .hero h1 .kicker { display: block; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.88; margin-bottom: 8px; }
     .hero h1 .hl { color: var(--gold); }
     .hero__sub { margin-top: 8px; font-size: 1.2rem; font-weight: 700; }
@@ -105,7 +105,7 @@
     .hero__facts li { display: flex; align-items: flex-start; gap: 10px; font-size: 1rem; line-height: 1.35; }
     .hero__facts svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--gold); }
     .hero__facts strong { font-weight: 800; }
-    .hero__cta { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero__cta { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .hero__cta .btn { width: 100%; padding: 0 12px; }
     .hero__note { margin-top: 10px; font-size: 0.85rem; opacity: 0.85; }
     .hero__note a { font-weight: 700; }
@@ -116,6 +116,25 @@
     }
     .reach h2 { font-size: 1.15rem; font-weight: 900; }
     .reach > p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 2px; }
+    .terms { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+    .terms li { position: relative; padding-left: 22px; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.4; }
+    .terms li::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+    .terms li:first-child { color: var(--ink); font-weight: 800; }
+
+    /* Christmas specials (hero) */
+    .offers { list-style: none; display: grid; gap: 6px; margin-top: 12px; }
+    .offer {
+      display: block; padding: 8px 11px; border-radius: 12px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
+    }
+    .offer strong { display: block; font-size: 1rem; font-weight: 900; line-height: 1.2; }
+    .offer .free {
+      display: inline-block; margin-right: 6px; padding: 2px 7px; border-radius: 6px;
+      background: var(--gold); color: #2a1a00; font-size: 0.82em; letter-spacing: 0.04em; vertical-align: 1px;
+    }
+    .offer span.offer__when { display: block; margin-top: 2px; font-size: 0.84rem; line-height: 1.28; color: rgba(255,255,255,0.92); }
+    .hero__loc { margin-top: 10px; display: flex; gap: 8px; align-items: flex-start; font-size: 0.95rem; line-height: 1.35; }
+    .hero__loc svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--gold); }
 
     /* Sections */
     section.block { padding: 40px 0; }
@@ -123,20 +142,6 @@
     .block h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.12; font-weight: 900; letter-spacing: -0.01em; margin-top: 6px; }
     .lead { color: var(--ink-soft); margin-top: 8px; max-width: 640px; }
     .note { color: var(--ink-soft); font-size: 0.88rem; font-style: italic; margin-top: 10px; }
-
-    /* Price examples */
-    .combos { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
-    .combo {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff;
-    }
-    .combo__name { font-weight: 800; font-size: 0.98rem; line-height: 1.25; }
-    .combo__math { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.85rem; margin-top: 2px; }
-    .combo__get {
-      flex: none; text-align: center; background: var(--green-soft); color: var(--green);
-      border-radius: 10px; padding: 6px 10px; font-weight: 900; font-size: 0.95rem; line-height: 1.1;
-    }
-    .combo__get small { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 
     /* Steps */
     .steps { list-style: none; display: grid; gap: 12px; margin-top: 20px; counter-reset: step; }
@@ -149,26 +154,6 @@
     .step h3 { font-size: 1.08rem; font-weight: 900; }
     .step p { color: var(--ink-soft); margin-top: 2px; }
     .step a { color: var(--red-deep); font-weight: 800; white-space: nowrap; }
-
-    /* Vouchers */
-    .vouchers { background: var(--green); color: #fff; }
-    .vouchers .eyebrow { color: var(--gold); }
-    .vouchers .lead { color: rgba(255,255,255,0.85); }
-    .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-    .voucher {
-      background: #fff; color: var(--ink); border-radius: var(--radius); padding: 18px 14px; text-align: center;
-      position: relative; overflow: hidden; border: 2px dashed rgba(13, 92, 58, 0.35);
-    }
-    .voucher::before {
-      content: ""; position: absolute; inset: 0 auto 0 50%; width: 10px; transform: translateX(-50%);
-      background: var(--red); opacity: 0.08;
-    }
-    .voucher__val { font-size: 0.85rem; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; position: relative; }
-    .voucher__val s { color: var(--ink-soft); }
-    .voucher__pay { font-size: 2.1rem; font-weight: 900; color: var(--red); line-height: 1.1; margin-top: 4px; position: relative; }
-    .voucher__pay span { font-size: 0.9rem; font-weight: 800; color: var(--ink); display: block; }
-    .voucher__save { display: inline-block; margin-top: 8px; background: var(--gold); color: #2a1a00; font-weight: 900; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; position: relative; }
-    .vouchers .btn-row { margin-top: 18px; }
 
     /* Location */
     .loc { display: grid; gap: 16px; margin-top: 18px; }
@@ -217,7 +202,7 @@
     .bar .btn-call { border-color: var(--red); color: var(--red); }
 
     @media (min-width: 400px) {
-      .hero h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); }
+      .hero h1 { font-size: clamp(2.1rem, 8.6vw, 3.6rem); }
     }
     @media (min-width: 720px) {
       .wrap { padding: 0 28px; }
@@ -244,7 +229,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
     /* ===== Beenleigh Christmas motion (page-scoped: bfx-* / bnr-*) ===== */
-    .hero .wrap { z-index: 1; padding-top: 92px; }
+    .hero .wrap { z-index: 1; padding-top: 76px; }
     .bfx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .bfx * { pointer-events: none; }
 
@@ -370,7 +355,7 @@
 
     /* Santa + sleigh flying across */
     .bfx-santa {
-      position: absolute; top: 28px; left: 0; width: 180px;
+      position: absolute; top: 22px; left: 0; width: 150px;
       transform: translateX(-110%);
       animation: bfx-fly 15s linear 1.2s infinite;
     }
@@ -382,7 +367,7 @@
     }
     @keyframes bfx-fly {
       0% { transform: translate3d(-110%, 14px, 0); }
-      20% { transform: translate3d(calc(50vw - 90px), -6px, 0); }
+      20% { transform: translate3d(calc(50vw - 75px), -6px, 0); }
       42% { transform: translate3d(calc(100vw + 40px), 10px, 0); }
       100% { transform: translate3d(calc(100vw + 40px), 10px, 0); }
     }
@@ -431,6 +416,10 @@
     @media (min-width: 960px) {
       .hero .wrap { padding-top: 118px; }
       .bfx-santa { width: 280px; top: 30px; }
+      .offers { gap: 8px; margin-top: 16px; }
+      .offer { padding: 10px 14px; }
+      .offer strong { font-size: 1.1rem; }
+      .offer span.offer__when { font-size: 0.92rem; }
       .bfx-snow i { animation-name: bfx-fall-d; }
       .bfx-santa::after { width: 110px; }
       .bfx-tree { font-size: 40px; top: 44px; }
@@ -457,7 +446,6 @@
     <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm12 8H5v9h14zM8 12h3v3H8z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7m0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20m1 5h-2v6l5 3 1-1.7-4-2.3z"/></symbol>
-    <symbol id="i-gift" viewBox="0 0 24 24"><path fill="currentColor" d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1M15 5a1 1 0 1 1 0 2h-2a2 2 0 0 1 2-2M9 5a2 2 0 0 1 2 2H9a1 1 0 1 1 0-2m-4 4h6v1H5zm2 3h4v7H7zm10 7h-4v-7h4zm2-9h-6V9h6z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></symbol>
     <symbol id="i-bag" viewBox="0 0 24 24"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3l1 15H3L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></symbol>
   </svg>
@@ -473,10 +461,10 @@
   </header>
 
   <main>
-    <a class="bnr" href="#claim">
+    <a class="bnr" href="#specials">
       <span class="bnr__in">
         <span class="bnr__emoji" aria-hidden="true">&#127876;</span>
-        <span><span class="bnr__wide">Christmas offer: </span>Spend $100, get $10&nbsp;back &middot; until 24&nbsp;December&nbsp;2026<span class="bnr__wide"> &middot; Beenleigh only</span> &middot; <span class="bnr__go">How to claim</span></span>
+        <span><span class="bnr__wide">Christmas specials: </span>FREE add-ons with selected details &middot; Beenleigh only &middot; <span class="bnr__go">See the specials</span></span>
         <span class="bnr__emoji bnr__emoji--r" aria-hidden="true">&#127873;</span>
       </span>
     </a>
@@ -520,41 +508,29 @@
       </div>
       <div class="wrap hero__grid">
         <div>
-          <span class="badge"><svg aria-hidden="true"><use href="#i-star"/></svg>Christmas offer &middot; Beenleigh only</span>
-          <h1 id="offer-title"><span class="kicker">OzShine Hand Car Wash &amp; Detailing Beenleigh</span>Spend $100, get <span class="hl">$10 back</span></h1>
-          <p class="hero__sub">in gift credit this Christmas</p>
-          <ul class="hero__facts">
-            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Until <strong>24 December 2026</strong></span></li>
-            <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>OzShine Beenleigh Marketplace</strong> only &middot; undercover car park</span></li>
-            <li><svg aria-hidden="true"><use href="#i-bag"/></svg><span>Shop while we shine</span></li>
+          <span class="badge"><svg aria-hidden="true"><use href="#i-star"/></svg>Christmas specials &middot; Beenleigh only</span>
+          <h1 id="offer-title"><span class="kicker">OzShine Hand Car Wash &amp; Detailing Beenleigh</span><span class="hl">FREE</span> Christmas add&#8209;ons</h1>
+          <ul class="offers" id="specials">
+            <li class="offer"><strong><span class="free">FREE</span>Exterior Polish</strong><span class="offer__when">when you book Interior Detail, from $240</span></li>
+            <li class="offer"><strong><span class="free">FREE</span>Headlight Buff OR Engine Bay Clean</strong><span class="offer__when">when you book OzShine Full Detail, from $330</span></li>
+            <li class="offer"><strong><span class="free">FREE</span>Exterior Polish</strong><span class="offer__when">when you book Interior Polish (Interior Polish + Exterior Polish together is called a Mini Detail)</span></li>
           </ul>
+          <p class="hero__loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>OzShine Beenleigh Marketplace</strong> only &middot; undercover car park &middot; shop while we shine</span></p>
           <div class="hero__cta">
             <a class="btn btn-call" href="tel:0449558449"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
             <a class="btn btn-book" href="https://www.picktime.com/beenleighozshinecarwash#book/services"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book now</a>
           </div>
-          <p class="hero__note">Prefer to talk? Call <a href="tel:0449558449">0449 558 449</a></p>
+          <p class="hero__note">Beenleigh only. <a href="#terms">Terms and conditions apply.</a></p>
         </div>
 
-        <div class="reach" id="reach-100">
-          <h2>Easy ways to hit $100</h2>
-          <p>Using our standard starting prices.</p>
-          <ul class="combos">
-            <li class="combo">
-              <span class="combo__name">Platinum Wash + OzShine Wash<span class="combo__math">$65 + $40 = $105 &middot; two cars, one trip</span></span>
-              <span class="combo__get"><small>Get</small>$10 back</span>
-            </li>
-            <li class="combo">
-              <span class="combo__name">OzShine Polish<span class="combo__math">From $120 &middot; clay bar + polish</span></span>
-              <span class="combo__get"><small>Get</small>$10 back</span>
-            </li>
-            <li class="combo">
-              <span class="combo__name">Interior Detail<span class="combo__math">From $240 &middot; seats, carpets, mats</span></span>
-              <span class="combo__get"><small>Get</small>$10 back</span>
-            </li>
-            <li class="combo">
-              <span class="combo__name">OzShine Full Detail<span class="combo__math">From $330 &middot; polish + interior</span></span>
-              <span class="combo__get"><small>Get</small>$10 back</span>
-            </li>
+        <div class="reach" id="terms">
+          <h2>Terms &amp; Conditions</h2>
+          <ul class="terms">
+            <li>Beenleigh only.</li>
+            <li>Terms and conditions apply.</li>
+            <li>Offer depends on vehicle condition, estimated time and busy periods.</li>
+            <li>Price and wait time may vary based on vehicle condition and the number of cars ahead of you.</li>
+            <li>We will confirm both with you before we begin.</li>
           </ul>
         </div>
       </div>
@@ -562,45 +538,22 @@
 
     <section class="block" id="claim" aria-labelledby="claim-title">
       <div class="wrap">
-        <p class="eyebrow">How to claim</p>
-        <h2 id="claim-title">3 steps to your $10 back</h2>
+        <p class="eyebrow">How it works</p>
+        <h2 id="claim-title">Book your Christmas special in 3 steps</h2>
         <ol class="steps">
           <li class="step">
             <h3>Book or call</h3>
             <p><a href="https://www.picktime.com/beenleighozshinecarwash#book/services">Book online</a> or call <a href="tel:0449558449">0449 558 449</a>.</p>
           </li>
           <li class="step">
-            <h3>Drop in at Beenleigh Marketplace</h3>
-            <p>Find us in the undercover car park. Shop while we shine.</p>
+            <h3>Choose your detail</h3>
+            <p>Interior Detail, OzShine Full Detail or Interior Polish comes with its FREE Christmas add-on.</p>
           </li>
           <li class="step">
-            <h3>Spend $100, get $10 back</h3>
-            <p>Spend $100 or more by 24 December 2026 and get $10 back in gift credit.</p>
+            <h3>Drop in at Beenleigh Marketplace</h3>
+            <p>Find us in the undercover car park and shop while we shine. We will confirm price and wait time with you before we begin.</p>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <section class="block vouchers" aria-labelledby="voucher-title">
-      <div class="wrap">
-        <p class="eyebrow">Christmas gift vouchers</p>
-        <h2 id="voucher-title">Gift vouchers 10% off</h2>
-        <p class="lead">A clean car makes an easy Christmas present. Grab an OzShine Beenleigh gift voucher for less.</p>
-        <div class="vgrid">
-          <div class="voucher">
-            <p class="voucher__val">$100 voucher</p>
-            <p class="voucher__pay"><span>Pay</span>$90</p>
-            <span class="voucher__save">Save $10</span>
-          </div>
-          <div class="voucher">
-            <p class="voucher__val">$200 voucher</p>
-            <p class="voucher__pay"><span>Pay</span>$180</p>
-            <span class="voucher__save">Save $20</span>
-          </div>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-book" href="tel:0449558449"><svg aria-hidden="true"><use href="#i-gift"/></svg>Call to buy a voucher</a>
-        </div>
       </div>
     </section>
 
@@ -671,7 +624,7 @@
       <div class="wrap">
         <p class="eyebrow">Other locations</p>
         <h2 id="others-title">More OzShine locations</h2>
-        <p class="lead">The Christmas offer above is for OzShine Beenleigh Marketplace only.</p>
+        <p class="lead">The Christmas specials above are for OzShine Beenleigh Marketplace only.</p>
         <div class="btn-row">
           <a href="/locations/karalee" class="btn btn-outline">OzShine Karalee</a>
           <a href="/locations/browns-plains" class="btn btn-outline">OzShine Browns Plains</a>
@@ -705,7 +658,6 @@
             <li>114-118 George St, Beenleigh QLD 4207</li>
             <li><a href="tel:0449558449">0449 558 449</a></li>
             <li>Bookings essential for detailing</li>
-            <li>Gift vouchers available</li>
           </ul>
         </div>
         <div>
