@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+  CHRISTMAS SWITCH: everything marked data-xmas shows only while <html> has data-season="xmas".
+  The script at the bottom removes it at midnight on 1 Jan 2027 (Brisbane). To end early, delete the attribute.
+  To run another offer, keep the attribute, edit the data-xmas copy and change OFFER_ENDS in the script.
+-->
+<html lang="en" data-season="xmas">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,7 +94,7 @@
         radial-gradient(120% 90% at 85% 0%, #e0262c 0%, var(--red) 35%, var(--red-deep) 75%, var(--red-dark) 100%);
     }
     .hero .wrap { position: relative; padding-top: 18px; padding-bottom: 22px; }
-    .hero__grid { display: grid; gap: 22px; }
+    .hero__grid { display: grid; gap: 14px; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
       background: var(--green); color: #fff; border: 1px solid rgba(255,255,255,0.25);
@@ -97,43 +102,43 @@
       padding: 6px 12px; border-radius: 999px;
     }
     .badge svg { width: 14px; height: 14px; }
-    .hero h1 { margin-top: 10px; font-size: clamp(2rem, 8.6vw, 3.6rem); line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; }
-    .hero h1 .kicker { display: block; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.88; margin-bottom: 8px; }
+    .hero h1 { margin-top: 8px; font-size: clamp(1.5rem, 7.2vw, 3.6rem); line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; }
+    .hero h1 .kicker { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.88; margin-bottom: 5px; }
     .hero h1 .hl { color: var(--gold); }
-    .hero__sub { margin-top: 8px; font-size: 1.2rem; font-weight: 700; }
-    .hero__facts { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
-    .hero__facts li { display: flex; align-items: flex-start; gap: 10px; font-size: 1rem; line-height: 1.35; }
-    .hero__facts svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--gold); }
-    .hero__facts strong { font-weight: 800; }
     .hero__cta { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .hero__cta .btn { width: 100%; padding: 0 12px; }
-    .hero__note { margin-top: 10px; font-size: 0.85rem; opacity: 0.85; }
-    .hero__note a { font-weight: 700; }
+    /* Season switch: see the note at the top of this file */
+    html:not([data-season="xmas"]) [data-xmas], html[data-season="xmas"] [data-evergreen] { display: none !important; }
 
-    .reach {
-      background: #fff; color: var(--ink); border-radius: var(--radius); padding: 18px;
-      box-shadow: 0 20px 40px rgba(60, 0, 0, 0.25);
+    /* Detail cards: each size links to that exact service + size on PickTime.
+       A link without a size leaves PickTime stuck on its loading spinner. */
+    .hours { margin-top: 8px; display: flex; gap: 7px; align-items: flex-start; font-size: 0.88rem; line-height: 1.35; }
+    .hours svg { width: 17px; height: 17px; flex: none; margin-top: 1px; color: var(--gold); }
+    .hero__deals { scroll-margin-top: 12px; }
+    .deals { list-style: none; display: grid; gap: 10px; }
+    .deal { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 12px; cursor: pointer; box-shadow: 0 12px 28px rgba(60, 0, 0, 0.28); }
+    .deal__free { font-size: 1.12rem; font-weight: 900; line-height: 1.2; color: var(--red-deep); }
+    .free { display: inline-block; padding: 1px 7px; border-radius: 6px; background: var(--gold); color: #2a1a00; letter-spacing: 0.03em; }
+    .deal__name { font-size: 1.02rem; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+    .deal__incl { margin-top: 3px; font-size: 0.82rem; line-height: 1.32; color: var(--ink-soft); }
+    .deal__pick { margin-top: 8px; font-size: 0.82rem; font-weight: 800; }
+    .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 5px; }
+    .size {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 50px;
+      border-radius: 10px; background: var(--red); color: #fff; text-decoration: none; line-height: 1.15;
     }
-    .reach h2 { font-size: 1.15rem; font-weight: 900; }
-    .reach > p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 2px; }
-    .terms { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
-    .terms li { position: relative; padding-left: 22px; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.4; }
-    .terms li::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-    .terms li:first-child { color: var(--ink); font-weight: 800; }
-
-    /* Christmas specials (hero) */
-    .offers { list-style: none; display: grid; gap: 6px; margin-top: 12px; }
-    .offer {
-      display: block; padding: 8px 11px; border-radius: 12px;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
-    }
-    .offer strong { display: block; font-size: 1rem; font-weight: 900; line-height: 1.2; }
-    .offer .free {
-      display: inline-block; margin-right: 2px; padding: 2px 7px; border-radius: 6px;
-      background: var(--gold); color: #2a1a00; font-size: 0.82em; letter-spacing: 0.04em; vertical-align: 1px;
-    }
-    .offer span.offer__when { display: block; margin-top: 2px; font-size: 0.84rem; line-height: 1.28; color: rgba(255,255,255,0.92); }
-    .hero__loc { margin-top: 10px; display: flex; gap: 8px; align-items: flex-start; font-size: 0.95rem; line-height: 1.35; }
+    .size__n { font-size: 0.78rem; font-weight: 700; }
+    .size__p { font-size: 1.08rem; font-weight: 900; }
+    .size:hover, .size:active { background: var(--red-deep); }
+    .deal__how { margin-top: 7px; font-size: 0.8rem; line-height: 1.32; color: var(--ink-soft); }
+    .deal__how b { color: var(--green); }
+    .is-nudged .size { animation: size-nudge 0.5s ease-in-out 2; }
+    @keyframes size-nudge { 50% { transform: scale(1.07); background: var(--green); } }
+    .btn-ghost { border-color: rgba(255,255,255,0.65); color: #fff; }
+    .terms { margin-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.9); }
+    .terms summary { cursor: pointer; display: inline-block; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+    .terms p { padding-bottom: 6px; line-height: 1.45; max-width: 560px; }
+    .hero__loc { margin-top: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 0.95rem; line-height: 1.35; }
     .hero__loc svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--gold); }
 
     /* Sections */
@@ -153,7 +158,7 @@
     }
     .step h3 { font-size: 1.08rem; font-weight: 900; }
     .step p { color: var(--ink-soft); margin-top: 2px; }
-    .step a { color: var(--red-deep); font-weight: 800; white-space: nowrap; }
+    .step a { color: var(--red-deep); font-weight: 800; }
 
     /* Location */
     .loc { display: grid; gap: 16px; margin-top: 18px; }
@@ -168,6 +173,10 @@
     .perk span { color: var(--ink-soft); font-size: 0.95rem; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
+    .hrs { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin-top: 12px; }
+    .hrs dt { color: var(--ink-soft); }
+    .hrs dd { font-weight: 800; }
+
     /* Services */
     .prices { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
     .price { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
@@ -175,6 +184,8 @@
     .price h3 { font-size: 1.02rem; font-weight: 900; line-height: 1.25; }
     .price__amt { font-weight: 900; color: var(--red); font-size: 1.15rem; white-space: nowrap; }
     .price p { color: var(--ink-soft); font-size: 0.93rem; margin-top: 4px; }
+
+    .price__go { display: inline-block; padding: 10px 0 2px; color: var(--red-deep); font-weight: 800; font-size: 0.95rem; }
 
     /* Other locations */
     .others { background: #fff; border-top: 1px solid var(--line); }
@@ -199,18 +210,18 @@
       display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px;
     }
     .bar .btn { min-height: 52px; padding: 0 10px; }
+    .bar .btn { line-height: 1.15; }
+    .bar small { display: block; font-size: 0.74rem; font-weight: 700; }
     .bar .btn-call { border-color: var(--red); color: var(--red); }
 
     @media (min-width: 400px) {
-      .hero h1 { font-size: clamp(2.1rem, 8.6vw, 3.6rem); }
+      .hero h1 { font-size: clamp(1.75rem, 7.2vw, 3.6rem); }
     }
     @media (min-width: 720px) {
       .wrap { padding: 0 28px; }
-      .combos { grid-template-columns: 1fr 1fr; }
       .steps { grid-template-columns: repeat(3, 1fr); }
       .loc { grid-template-columns: 1.2fr 1fr; align-items: start; }
       .prices { grid-template-columns: 1fr 1fr; }
-      .vgrid { max-width: 560px; }
       .foot__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
     }
     @media (min-width: 960px) {
@@ -219,17 +230,23 @@
       .top .wrap { height: 68px; }
       .top__logo img { height: 38px; }
       .hero .wrap { padding-top: 48px; padding-bottom: 56px; }
-      .hero__grid { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 48px; }
+      .hero__grid { grid-template-columns: 1fr 1.05fr; grid-template-rows: auto 1fr; gap: 22px 48px; }
+      .hero__deals { grid-column: 2; grid-row: 1 / 3; }
+      .hero h1 .kicker { font-size: 0.95rem; }
+      .hours, .hero__loc { font-size: 1rem; }
+      .deals { gap: 16px; }
+      .deal { padding: 18px 20px; }
+      .deal__free { font-size: 1.35rem; }
+      .deal__name { font-size: 1.15rem; }
+      .deal__incl, .deal__how { font-size: 0.92rem; }
       .hero__cta { max-width: 460px; }
-      .hero__sub { font-size: 1.4rem; }
-      .reach { padding: 24px; }
-      .combos { grid-template-columns: 1fr; }
       section.block { padding: 64px 0; }
       .prices { grid-template-columns: repeat(3, 1fr); }
     }
-    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .is-nudged .size { animation: none; outline: 3px solid var(--gold); outline-offset: 1px; } }
     /* ===== Beenleigh Christmas motion (page-scoped: bfx-* / bnr-*) ===== */
-    .hero .wrap { z-index: 1; padding-top: 76px; }
+    .hero .wrap { z-index: 1; padding-top: 72px; }
+    html:not([data-season="xmas"]) .hero .wrap { padding-top: 24px; }
     .bfx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .bfx * { pointer-events: none; }
 
@@ -416,10 +433,6 @@
     @media (min-width: 960px) {
       .hero .wrap { padding-top: 118px; }
       .bfx-santa { width: 280px; top: 30px; }
-      .offers { gap: 8px; margin-top: 16px; }
-      .offer { padding: 10px 14px; }
-      .offer strong { font-size: 1.1rem; }
-      .offer span.offer__when { font-size: 0.92rem; }
       .bfx-snow i { animation-name: bfx-fall-d; }
       .bfx-santa::after { width: 110px; }
       .bfx-tree { font-size: 40px; top: 44px; }
@@ -450,7 +463,7 @@
     <symbol id="i-bag" viewBox="0 0 24 24"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3l1 15H3L4 7zm2 0h6V6a3 3 0 0 0-6 0z"/></symbol>
   </svg>
 
-  <div class="stripe" aria-hidden="true"></div>
+  <div class="stripe" aria-hidden="true" data-xmas></div>
   <header class="top">
     <div class="wrap">
       <a href="/" class="top__logo" aria-label="OzShine Hand Car Wash home">
@@ -461,15 +474,15 @@
   </header>
 
   <main>
-    <a class="bnr" href="#specials">
+    <a class="bnr" href="#specials" data-xmas>
       <span class="bnr__in">
         <span class="bnr__emoji" aria-hidden="true">&#127876;</span>
-        <span><span class="bnr__wide">Christmas specials: </span>FREE add-ons with selected details &middot; Beenleigh only &middot; <span class="bnr__go">See the specials</span></span>
+        <span><span class="bnr__wide">Christmas specials: </span>FREE add-ons with selected details &middot; <span class="bnr__wide">Beenleigh only &middot; </span>Ends 31&nbsp;December &middot; <span class="bnr__go">Pick yours</span></span>
         <span class="bnr__emoji bnr__emoji--r" aria-hidden="true">&#127873;</span>
       </span>
     </a>
     <section class="hero" aria-labelledby="offer-title">
-      <div class="bfx" aria-hidden="true">
+      <div class="bfx" aria-hidden="true" data-xmas>
         <div class="bfx-snow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="bfx-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <span class="bfx-bauble bfx-bauble--1"></span>
@@ -507,31 +520,53 @@
         </div>
       </div>
       <div class="wrap hero__grid">
-        <div>
-          <span class="badge"><svg aria-hidden="true"><use href="#i-star"/></svg>Christmas specials &middot; Beenleigh only</span>
-          <h1 id="offer-title"><span class="kicker">OzShine Hand Car Wash &amp; Detailing Beenleigh</span><span class="hl">FREE</span> Christmas add&#8209;ons</h1>
-          <ul class="offers" id="specials">
-            <li class="offer"><strong><span class="free">FREE</span> Exterior Polish</strong><span class="offer__when">when you book Interior Detail, from $240</span></li>
-            <li class="offer"><strong><span class="free">FREE</span> Headlight Buff OR Engine Bay Clean</strong><span class="offer__when">when you book OzShine Full Detail, from $330</span></li>
-            <li class="offer"><strong><span class="free">FREE</span> Exterior Polish</strong><span class="offer__when">when you book Interior Polish (Interior Polish + Exterior Polish together is called a Mini Detail)</span></li>
-          </ul>
-          <p class="hero__loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>OzShine Beenleigh Marketplace</strong> only &middot; undercover car park &middot; shop while we shine</span></p>
-          <div class="hero__cta">
-            <a class="btn btn-call" href="tel:0449558449"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
-            <a class="btn btn-book" href="https://www.picktime.com/beenleighozshinecarwash#book/services"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book now</a>
-          </div>
-          <p class="hero__note">Beenleigh only. <a href="#terms">Terms and conditions apply.</a></p>
+        <div class="hero__head">
+          <span class="badge" data-xmas><svg aria-hidden="true"><use href="#i-star"/></svg>Beenleigh only &middot; Ends 31 December</span>
+          <h1 id="offer-title"><span class="kicker">OzShine Hand Car Wash &amp; Detailing Beenleigh</span><span data-xmas><span class="hl">FREE</span> Christmas add&#8209;ons</span><span data-evergreen>Detailing, priced by car&nbsp;size</span></h1>
+          <p class="hours"><svg aria-hidden="true"><use href="#i-clock"/></svg><span><strong id="open-now"></strong>Mon&ndash;Sat 7&ndash;4, Sun 8&ndash;4</span></p>
         </div>
 
-        <div class="reach" id="terms">
-          <h2>Terms &amp; Conditions</h2>
-          <ul class="terms">
-            <li>Beenleigh only.</li>
-            <li>Terms and conditions apply.</li>
-            <li>Offer depends on vehicle condition, estimated time and busy periods.</li>
-            <li>Price and wait time may vary based on vehicle condition and the number of cars ahead of you.</li>
-            <li>We will confirm both with you before we begin.</li>
+        <div class="hero__deals" id="specials">
+          <ul class="deals">
+            <li class="deal">
+              <p class="deal__free" data-xmas><span class="free">FREE</span> Exterior Polish</p>
+              <h2 class="deal__name"><span data-xmas>with </span>Interior Detail</h2>
+              <p class="deal__incl"><b>Includes:</b> interior shampoo, compartments detailed and shined, leather seats cleaned and protected.</p>
+              <p class="deal__pick">Tap your car size to book</p>
+              <div class="sizes">
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/51a2808c-eb21-4075-bb96-c99311c95afa_3b8dfc15-91d5-4e0c-b8c6-88b53b038e10/appointment"><span class="sr-only">Book Interior Detail, </span><span class="size__n">Small </span><span class="size__p">$240</span><span class="sr-only" data-xmas> with FREE Exterior Polish</span></a>
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/51a2808c-eb21-4075-bb96-c99311c95afa_77de7aeb-81e7-4214-981a-299b5cdf1fbb/appointment"><span class="sr-only">Book Interior Detail, </span><span class="size__n">Medium </span><span class="size__p">$260</span><span class="sr-only" data-xmas> with FREE Exterior Polish</span></a>
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/51a2808c-eb21-4075-bb96-c99311c95afa_fca7eba6-1b35-4df0-b57f-2cc5f3e49b2b/appointment"><span class="sr-only">Book Interior Detail, </span><span class="size__n">Large </span><span class="size__p">$280</span><span class="sr-only" data-xmas> with FREE Exterior Polish</span></a>
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/51a2808c-eb21-4075-bb96-c99311c95afa_4e8be171-7a6a-42f8-bf17-343c47d277ec/appointment"><span class="sr-only">Book Interior Detail, </span><span class="size__n">X-Large </span><span class="size__p">$300</span><span class="sr-only" data-xmas> with FREE Exterior Polish</span></a>
+              </div>
+              <p class="deal__how" data-xmas><b>FREE polish is added in store.</b> Type &ldquo;Christmas offer&rdquo; in Booking Notes.</p>
+            </li>
+            <li class="deal">
+              <p class="deal__free" data-xmas><span class="free">FREE</span> Headlight Buff OR Engine Bay Clean</p>
+              <h2 class="deal__name"><span data-xmas>with </span>OzShine Full Detail</h2>
+              <p class="deal__incl"><b>Includes:</b> OzShine Polish and Interior Detail together.</p>
+              <p class="deal__pick">Tap your car size to book</p>
+              <div class="sizes">
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/ae637b98-6954-447c-b8cb-6e784da60c63_392463a6-0a49-4847-bddd-f6fd8729f8c2/appointment"><span class="sr-only">Book OzShine Full Detail, </span><span class="size__n">Small </span><span class="size__p">$330</span><span class="sr-only" data-xmas> with FREE Headlight Buff OR Engine Bay Clean</span></a>
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/ae637b98-6954-447c-b8cb-6e784da60c63_1d67fde0-3778-4440-8a47-77bac67495e5/appointment"><span class="sr-only">Book OzShine Full Detail, </span><span class="size__n">Medium </span><span class="size__p">$350</span><span class="sr-only" data-xmas> with FREE Headlight Buff OR Engine Bay Clean</span></a>
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/ae637b98-6954-447c-b8cb-6e784da60c63_90a1eac3-c792-4758-b318-f4f8d4905922/appointment"><span class="sr-only">Book OzShine Full Detail, </span><span class="size__n">Large </span><span class="size__p">$400</span><span class="sr-only" data-xmas> with FREE Headlight Buff OR Engine Bay Clean</span></a>
+                <a class="size" href="https://www.picktime.com/beenleighozshinecarwash#book/ae637b98-6954-447c-b8cb-6e784da60c63_09c4a765-aed3-4e44-aa6e-04cc551c695b/appointment"><span class="sr-only">Book OzShine Full Detail, </span><span class="size__n">X-Large </span><span class="size__p">$450</span><span class="sr-only" data-xmas> with FREE Headlight Buff OR Engine Bay Clean</span></a>
+              </div>
+              <p class="deal__how" data-xmas><b>Your FREE pick is added in store.</b> Type &ldquo;headlights&rdquo; or &ldquo;engine bay&rdquo; in Booking Notes.</p>
+            </li>
           </ul>
+        </div>
+
+        <div class="hero__foot">
+          <p class="hero__loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Beenleigh Marketplace</strong>, undercover car park. Shop while we shine.</span></p>
+          <div class="hero__cta">
+            <a class="btn btn-call" href="tel:0449558449"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+            <a class="btn btn-ghost" href="https://www.picktime.com/beenleighozshinecarwash#book/services">Book a wash</a>
+          </div>
+          <details class="terms" id="terms">
+            <summary>Terms &amp; conditions</summary>
+            <p><span data-xmas>Beenleigh only. Offer ends 31 December 2026. Terms and conditions apply. Offer depends on vehicle condition, estimated time and busy periods. </span>Price and wait time may vary based on vehicle condition and the number of cars ahead of you. We will confirm both with you before we begin.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -539,15 +574,15 @@
     <section class="block" id="claim" aria-labelledby="claim-title">
       <div class="wrap">
         <p class="eyebrow">How it works</p>
-        <h2 id="claim-title">Book your Christmas special in 3 steps</h2>
+        <h2 id="claim-title">Book your detail in 3 steps</h2>
         <ol class="steps">
           <li class="step">
-            <h3>Book or call</h3>
-            <p><a href="https://www.picktime.com/beenleighozshinecarwash#book/services">Book online</a> or call <a href="tel:0449558449">0449 558 449</a>.</p>
+            <h3>Tap your car size</h3>
+            <p><a href="#specials" data-pick>Choose Interior Detail or OzShine Full Detail</a> and the booking page opens with it already selected.</p>
           </li>
           <li class="step">
-            <h3>Choose your detail</h3>
-            <p>Interior Detail, OzShine Full Detail or Interior Polish comes with its FREE Christmas add-on.</p>
+            <h3>Pick a time</h3>
+            <p>Choose a day and time, then add your details.<span data-xmas> Type &ldquo;Christmas offer&rdquo; in Booking Notes so we have your FREE add-on ready.</span></p>
           </li>
           <li class="step">
             <h3>Drop in at Beenleigh Marketplace</h3>
@@ -566,6 +601,11 @@
             <h3>Beenleigh Marketplace</h3>
             <address>114-118 George St, Beenleigh QLD 4207</address>
             <p>Located in the undercover car park at Beenleigh Marketplace.</p>
+            <dl class="hrs">
+              <dt>Monday to Saturday</dt><dd>7am &ndash; 4pm</dd>
+              <dt>Sunday</dt><dd>8am &ndash; 4pm</dd>
+              <dt>Public holidays</dt><dd>Call to check</dd>
+            </dl>
             <a class="loc__phone" href="tel:0449558449">0449 558 449</a>
             <div class="btn-row">
               <a class="btn btn-red" href="https://www.picktime.com/beenleighozshinecarwash#book/services">Book Beenleigh</a>
@@ -574,7 +614,7 @@
           </div>
           <div class="perk">
             <svg aria-hidden="true"><use href="#i-bag"/></svg>
-            <div><strong>Shop while we shine</strong><span>Park undercover, do your Christmas shopping at Beenleigh Marketplace and come back to a clean car.</span></div>
+            <div><strong>Shop while we shine</strong><span>Park undercover, do your shopping at Beenleigh Marketplace and come back to a clean car.</span></div>
           </div>
         </div>
       </div>
@@ -601,10 +641,12 @@
           <li class="price">
             <div class="price__top"><h3>Interior Detail</h3><span class="price__amt">$240+</span></div>
             <p>A deep restorative clean for seats, carpets, mats and all the cabin surfaces that shape the driving experience.</p>
+            <a class="price__go" href="#specials" data-pick>Pick your size<span data-xmas> + FREE Exterior Polish</span></a>
           </li>
           <li class="price">
             <div class="price__top"><h3>OzShine Full Detail</h3><span class="price__amt">$330+</span></div>
             <p>The ultimate reset for your vehicle, combining OzShine Polish and Interior Detail.</p>
+            <a class="price__go" href="#specials" data-pick>Pick your size<span data-xmas> + FREE add-on</span></a>
           </li>
           <li class="price">
             <div class="price__top"><h3>Paint Correction &amp; Ceramic Coating</h3><span class="price__amt">$330+</span></div>
@@ -624,7 +666,7 @@
       <div class="wrap">
         <p class="eyebrow">Other locations</p>
         <h2 id="others-title">More OzShine locations</h2>
-        <p class="lead">The Christmas specials above are for OzShine Beenleigh Marketplace only.</p>
+        <p class="lead" data-xmas>The Christmas specials above are for OzShine Beenleigh Marketplace only.</p>
         <div class="btn-row">
           <a href="/locations/karalee" class="btn btn-outline">OzShine Karalee</a>
           <a href="/locations/browns-plains" class="btn btn-outline">OzShine Browns Plains</a>
@@ -675,7 +717,42 @@
 
   <nav class="bar" aria-label="Quick actions">
     <a class="btn btn-call" href="tel:0449558449"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
-    <a class="btn btn-red" href="https://www.picktime.com/beenleighozshinecarwash#book/services"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book Now</a>
+    <a class="btn btn-red" href="#specials" data-pick><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Book a detail<small data-xmas>+ FREE add-on</small></span></a>
   </nav>
+
+  <script>
+  (function () {
+    var OFFER_ENDS = '2026-12-31'; // last day of the offer, Brisbane time
+    // Queensland public holidays: we don't claim to be open on these, we say to call.
+    var HOLIDAYS = ['2026-12-25', '2026-12-26', '2026-12-28', '2027-01-01', '2027-01-26'];
+    var CLOSE = 16;
+    // Queensland is UTC+10 all year (no daylight saving), so shift and read as UTC.
+    var now = new Date(Date.now() + 10 * 36e5);
+    var day = function (d) { return d.toISOString().slice(0, 10); };
+    var opens = function (d) { return d.getUTCDay() === 0 ? 8 : 7; };
+    var isHoliday = function (d) { return HOLIDAYS.indexOf(day(d)) > -1; };
+    var root = document.documentElement;
+
+    if (day(now) > OFFER_ENDS) root.removeAttribute('data-season');
+
+    var hour = now.getUTCHours(), next = new Date(+now + 864e5), msg;
+    if (isHoliday(now)) msg = 'Public holiday, call to check today’s hours. ';
+    else if (hour < opens(now)) msg = 'Opens today at ' + opens(now) + 'am. ';
+    else if (hour < CLOSE) msg = 'Open today until 4pm. ';
+    else if (isHoliday(next)) msg = 'Closed now. Tomorrow is a public holiday, call to check. ';
+    else msg = 'Closed now, opens tomorrow at ' + opens(next) + 'am. ';
+    document.getElementById('open-now').textContent = msg;
+
+    // "Book a detail" links and taps on a card outside the size buttons point people at the sizes.
+    var deals = document.getElementById('specials');
+    function nudge(el) { el.classList.remove('is-nudged'); void el.offsetWidth; el.classList.add('is-nudged'); }
+    document.querySelectorAll('[data-pick]').forEach(function (a) {
+      a.addEventListener('click', function () { nudge(deals); });
+    });
+    deals.querySelectorAll('.deal').forEach(function (card) {
+      card.addEventListener('click', function (e) { if (!e.target.closest('a')) nudge(card); });
+    });
+  })();
+  </script>
 </body>
 </html>
