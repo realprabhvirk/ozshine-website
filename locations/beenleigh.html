@@ -505,7 +505,7 @@
         <div class="hero__head">
           <span class="badge" data-offer><svg aria-hidden="true"><use href="#i-star"/></svg>Beenleigh only &middot; Until 31 January</span>
           <h1 id="offer-title"><span class="kicker">OzShine Hand Car Wash &amp; Detailing Beenleigh</span><span data-offer><span class="hl">New Year 2027</span> Offers</span><span data-evergreen>Detailing, priced by car&nbsp;size</span></h1>
-          <p class="hours"><svg aria-hidden="true"><use href="#i-clock"/></svg><span><strong id="open-now"></strong>Mon&ndash;Sat 7&ndash;4, Sun 8&ndash;4</span></p>
+          <p class="hours"><svg aria-hidden="true"><use href="#i-clock"/></svg><span><strong id="open-now"></strong>Mon&ndash;Sat 8&ndash;5, Sun 8:30&ndash;4:30</span></p>
         </div>
 
         <div class="hero__deals" id="specials">
@@ -584,8 +584,8 @@
             <address>114-118 George St, Beenleigh QLD 4207</address>
             <p>Located in the undercover car park at Beenleigh Marketplace.</p>
             <dl class="hrs">
-              <dt>Monday to Saturday</dt><dd>7am &ndash; 4pm</dd>
-              <dt>Sunday</dt><dd>8am &ndash; 4pm</dd>
+              <dt>Monday to Saturday</dt><dd>8am &ndash; 5pm</dd>
+              <dt>Sunday</dt><dd>8:30am &ndash; 4:30pm</dd>
               <dt>Public holidays</dt><dd>Call to check</dd>
             </dl>
             <a class="loc__phone" href="tel:0449558449">0449 558 449</a>
@@ -707,22 +707,24 @@
     var OFFER_ENDS = '2027-01-31'; // last day of the offer, Brisbane time
     // Queensland public holidays: we don't claim to be open on these, we say to call.
     var HOLIDAYS = ['2026-12-25', '2026-12-26', '2026-12-28', '2027-01-01', '2027-01-26'];
-    var CLOSE = 16;
+    // Opening hours in minutes after midnight, with the wording shown.
+    var WEEKDAY = { open: 8 * 60, close: 17 * 60, openText: '8am', closeText: '5pm' }; // Mon to Sat
+    var SUNDAY = { open: 8 * 60 + 30, close: 16 * 60 + 30, openText: '8:30am', closeText: '4:30pm' };
     // Queensland is UTC+10 all year (no daylight saving), so shift and read as UTC.
     var now = new Date(Date.now() + 10 * 36e5);
     var day = function (d) { return d.toISOString().slice(0, 10); };
-    var opens = function (d) { return d.getUTCDay() === 0 ? 8 : 7; };
+    var hoursOn = function (d) { return d.getUTCDay() === 0 ? SUNDAY : WEEKDAY; };
     var isHoliday = function (d) { return HOLIDAYS.indexOf(day(d)) > -1; };
     var root = document.documentElement;
 
     if (day(now) > OFFER_ENDS) root.removeAttribute('data-season');
 
-    var hour = now.getUTCHours(), next = new Date(+now + 864e5), msg;
+    var mins = now.getUTCHours() * 60 + now.getUTCMinutes(), today = hoursOn(now), next = new Date(+now + 864e5), msg;
     if (isHoliday(now)) msg = 'Public holiday, call to check today’s hours. ';
-    else if (hour < opens(now)) msg = 'Opens today at ' + opens(now) + 'am. ';
-    else if (hour < CLOSE) msg = 'Open today until 4pm. ';
+    else if (mins < today.open) msg = 'Opens today at ' + today.openText + '. ';
+    else if (mins < today.close) msg = 'Open today until ' + today.closeText + '. ';
     else if (isHoliday(next)) msg = 'Closed now. Tomorrow is a public holiday, call to check. ';
-    else msg = 'Closed now, opens tomorrow at ' + opens(next) + 'am. ';
+    else msg = 'Closed now, opens tomorrow at ' + hoursOn(next).openText + '. ';
     document.getElementById('open-now').textContent = msg;
 
     // "Book a detail" links and taps on a card outside the size buttons point people at the sizes.
